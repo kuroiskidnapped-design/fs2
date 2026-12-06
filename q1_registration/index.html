@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-box">
+        <h2>Registration Form</h2>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username">
+                <span class="error" id="usernameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email">
+                <span class="error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="text" id="mobile" maxlength="10">
+                <span class="error" id="mobileError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password">
+                <span class="error" id="passwordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword">
+                <span class="error" id="confirmPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <select id="branch">
+                    <option value="">-- Select Branch --</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                </select>
+                <span class="error" id="branchError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="profilePicture">Profile Picture</label>
+                <input type="file" id="profilePicture" accept="image/*">
+                <span class="error" id="profilePictureError"></span>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="registerBtn">Register</button>
+                <button type="reset" id="resetBtn">Reset</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- User Details Card -->
+    <div class="user-card" id="userCard">
+        <img id="cardImage" src="" alt="Profile Picture">
+
+        <h3>Registration Successful!</h3>
+
+        <div class="user-details">
+            <p><strong>Username:</strong> <span id="cardUsername"></span></p>
+            <p><strong>Email:</strong> <span id="cardEmail"></span></p>
+            <p><strong>Mobile:</strong> <span id="cardMobile"></span></p>
+            <p><strong>Branch:</strong> <span id="cardBranch"></span></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById("registrationForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Get values
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+        const branch = document.getElementById("branch").value;
+        const profilePicture =
+            document.getElementById("profilePicture").files[0];
+
+        // Error elements
+        const usernameError = document.getElementById("usernameError");
+        const emailError = document.getElementById("emailError");
+        const mobileError = document.getElementById("mobileError");
+        const passwordError = document.getElementById("passwordError");
+        const confirmPasswordError =
+            document.getElementById("confirmPasswordError");
+        const branchError = document.getElementById("branchError");
+        const profilePictureError =
+            document.getElementById("profilePictureError");
+
+        // Clear previous errors
+        usernameError.textContent = "";
+        emailError.textContent = "";
+        mobileError.textContent = "";
+        passwordError.textContent = "";
+        confirmPasswordError.textContent = "";
+        branchError.textContent = "";
+        profilePictureError.textContent = "";
+
+        let valid = true;
+
+        // Username validation
+        if (username.length < 6) {
+            usernameError.textContent =
+                "Username must contain at least 6 characters.";
+            valid = false;
+        }
+
+        // Email validation
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            emailError.textContent =
+                "Please enter a valid email address.";
+            valid = false;
+        }
+
+        // Mobile validation
+        const mobilePattern = /^\d{10}$/;
+
+        if (!mobilePattern.test(mobile)) {
+            mobileError.textContent =
+                "Mobile number must contain exactly 10 digits.";
+            valid = false;
+        }
+
+        // Password validation
+        const passwordPattern =
+            /^(?=.*[A-Za-z])(?=.*\d).+$/;
+
+        if (!passwordPattern.test(password)) {
+            passwordError.textContent =
+                "Password must contain both letters and numbers.";
+            valid = false;
+        }
+
+        // Confirm password validation
+        if (confirmPassword !== password) {
+            confirmPasswordError.textContent =
+                "Passwords do not match.";
+            valid = false;
+        }
+
+        // Branch validation
+        if (branch === "") {
+            branchError.textContent =
+                "Please select a branch.";
+            valid = false;
+        }
+
+        // Profile picture validation
+        if (!profilePicture) {
+            profilePictureError.textContent =
+                "Please upload a profile picture.";
+            valid = false;
+        }
+
+        // If all fields are valid
+        if (valid) {
+
+            // Display user information
+            document.getElementById("cardUsername").textContent = username;
+            document.getElementById("cardEmail").textContent = email;
+            document.getElementById("cardMobile").textContent = mobile;
+            document.getElementById("cardBranch").textContent = branch;
+
+            // Display profile picture
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                document.getElementById("cardImage").src = e.target.result;
+                document.getElementById("userCard").style.display = "block";
+            };
+
+            reader.readAsDataURL(profilePicture);
+
+            // Scroll to card
+            document.getElementById("userCard")
+                .scrollIntoView({ behavior: "smooth" });
+        } else {
+            document.getElementById("userCard").style.display = "none";
+        }
+    });
+
+    // Reset form and hide user card
+    form.addEventListener("reset", function() {
+        setTimeout(function() {
+            document.getElementById("userCard").style.display = "none";
+
+            document.querySelectorAll(".error").forEach(function(error) {
+                error.textContent = "";
+            });
+        }, 0);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <!-- 2. Button and success message -->
+  <button id="btn">Click Me</button>
+  <p id="btnMsg"></p>
+
+  <!-- 3. Text box and live paragraph -->
+  <input type="text" id="txt" placeholder="Type text...">
+  <p id="txtMsg"></p>
+
+  <!-- 4. Password box and strength message -->
+  <input type="password" id="pwd" placeholder="Password...">
+  <p id="pwdMsg"></p>
+
+  <script>
+    // 1. Body click handler: runs when any area of the page body is clicked
+    document.body.onclick = function() {
+      alert("Body clicked!");
+    };
+
+    // 2. Button click handler: changes button text and displays a message on click
+    document.getElementById("btn").onclick = function() {
+      this.innerText = "Clicked!";
+      document.getElementById("btnMsg").innerText = "Success!";
+    };
+
+    // 3. Text input handler: updates the paragraph immediately as the user types
+    document.getElementById("txt").oninput = function() {
+      document.getElementById("txtMsg").innerText = this.value;
+    };
+
+    // 4. Password input handler: checks password length on every keystroke
+    document.getElementById("pwd").oninput = function() {
+      let len = this.value.length;
+      let msg = document.getElementById("pwdMsg");
+
+      if (len < 6) {
+        msg.innerText = "Weak";
+      } else if (len < 10) {
+        msg.innerText = "Medium";
+      } else {
+        msg.innerText = "Strong";
+      }
+    };
+  </script>
+
+</body>
+</html>

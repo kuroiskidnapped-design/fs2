@@ -1,0 +1,5 @@
+[
+  { "empId": 101, "name": "Asha", "designation": "Developer" },
+  { "empId": 102, "name": "Ravi", "designation": "Tester" },
+  { "empId": 103, "name": "Meena", "designation": "Manager" }
+]
