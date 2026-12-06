@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <div id="box">Box</div>
+
+  <p class="msg">First message</p>
+  <p class="msg">Second message</p>
+
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <button>Button 1</button>
+  <button>Button 2</button>
+
+  <script>
+    // a. Change background color by id
+    document.getElementById("box").style.backgroundColor = "yellow";
+
+    // b. Change text color of all <li> to blue
+    for (let li of document.getElementsByTagName("li")) {
+      li.style.color = "blue";
+    }
+
+
+    // c. Change button text to "Clicked!" when clicked
+    for (let btn of document.getElementsByTagName("button")) {
+      btn.onclick = function() {
+        btn.innerText = "Clicked!";
+      };
+    }
+
+    // d. Increase font size of all paragraphs
+    for (let p of document.getElementsByTagName("p")) {
+      p.style.fontSize = "24px";
+    }
+
+    // e. Change text of the first element with a specific class
+    document.querySelector(".msg").innerText = "Updated first message";
+  </script>
+
+</body>
+</html>
