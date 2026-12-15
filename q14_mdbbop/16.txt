@@ -1,0 +1,37 @@
+use EmployeeDB
+
+db.employees.insertMany([
+    {name:"Ram", department:"IT", salary:50000},
+    {name:"Ravi", department:"HR", salary:30000},
+    {name:"John", department:"IT", salary:60000},
+    {name:"Sam", department:"HR", salary:40000}
+])
+
+
+db.employees.aggregate([
+    {$group:{_id:"$department", total:{$sum:1}}}
+])
+
+
+db.employees.aggregate([
+    {$group:{_id:"$department", average:{$avg:"$salary"}}}
+])
+
+
+db.employees.aggregate([
+    {$group:{_id:"$department", total:{$sum:1}}},
+    {$sort:{total:-1}}
+])
+
+ 
+
+alll in one
+
+db.employees.aggregate([
+    {$group:{
+        _id:"$department",
+        total:{$sum:1},
+        average:{$avg:"$salary"}
+    }},
+    {$sort:{total:-1}}
+])
