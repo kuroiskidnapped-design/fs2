@@ -1,0 +1,27 @@
+use CollegeDB
+
+db.createCollection("students")
+
+db.students.insertMany([
+    {name:"Ram", age:20, sem:5, usn:"001", grade:"A"},
+    {name:"Ravi", age:18, sem:5, usn:"002", grade:"B"},
+    {name:"John", age:21, sem:5, usn:"003", grade:"A"}
+])
+
+db.courses.insertMany([
+    {courseName:"FSD", courseCode:"CS01", credits:4},
+    {courseName:"DBMS", courseCode:"CS02", credits:3},
+    {courseName:"English", courseCode:"CS03", credits:2}
+])
+
+// All students
+db.students.find()
+
+// Age greater than 18
+db.students.find({age:{$gt:18}})
+
+// Grade A
+db.students.find({grade:"A"})
+
+// Credits greater than or equal to 3
+db.courses.find({credits:{$gte:3}})

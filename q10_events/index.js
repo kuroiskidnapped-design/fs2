@@ -1,4 +1,4 @@
-const EventEmitter = require("events");
+ const EventEmitter = require("events");
 const emitter = new EventEmitter();
 
 function greet(name) { console.log("Hello, " + name); }

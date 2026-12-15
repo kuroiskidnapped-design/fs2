@@ -1,0 +1,25 @@
+use WorkDB
+
+db.createCollection("teachers")
+
+db.teachers.insertMany([
+    {name:"Ram", subject:"FSD", experience:5},
+    {name:"Ravi", subject:"DBMS", experience:8},
+    {name:"John", subject:"CN", experience:3}
+])
+
+db.students.insertMany([
+    {name:"Raj", age:20},
+    {name:"Sam", age:21}
+])
+
+exit
+
+
+mongoexport --db WorkDB --collection students --out students.json
+
+mongoimport --db WorkDB --collection studentsBackup --file students.json
+
+use WorkDB
+
+db.studentsBackup.find()
